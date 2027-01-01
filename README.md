@@ -1,7 +1,9 @@
 # mod
 
-Установщик base.apk в MuMu Player для Windows.
+Запуск base.apk на Windows через MuMu Player.
 
-1. Скачай install_to_mumu.exe из раздела Releases.
-2. Положи его в одну папку с base.apk.
-3. Запусти MuMu Player, дождись загрузки и открой установщик.
+1. Установи MuMu Player.
+2. Скачай mod.exe из раздела Releases.
+3. Положи его в одну папку с base.apk и запусти.
+
+Это не перенос приложения на Windows: оно работает внутри эмулятора.
