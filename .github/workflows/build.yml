@@ -2,7 +2,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths: [Launcher.cs, .github/workflows/build.yml]
+    paths: [Program.cs, mod.csproj, .github/workflows/build.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,18 +10,14 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Compile
-        shell: cmd
-        run: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /out:mod.exe Launcher.cs
-      - name: Check that it starts
-        shell: pwsh
-        run: |
-          ./mod.exe | Out-Host
-          if ($LASTEXITCODE -ne 1) { exit 1 }
-          exit 0
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet publish mod.csproj -c Release -o out
       - name: Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v2.0.${{ github.run_number }}" mod.exe --title "mod.exe" --notes "Положи mod.exe в одну папку с base.apk и запусти."
+        run: gh release create "v3.0.${{ github.run_number }}" out/mod.exe --title "mod.exe" --notes "Скачай mod.exe и запусти."
